@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Abdullah • Edition 24 (Dec 3, 2026)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #080605;
+            --bg-card: rgba(22, 17, 13, 0.95);
+            --border-brass: rgba(217, 146, 59, 0.35);
+            --text-cream: #f4ece1;
+            --text-sepia: #b8a38c;
+            --amber-gold: #e09132;
+            --amber-deep: #9a5411;
+            --film-red: #b93829;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg-void);
+            color: var(--text-cream);
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            font-family: 'Courier Prime', monospace;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(224, 145, 50, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(185, 56, 41, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, #1a130e 0%, var(--bg-void) 90%);
+            perspective: 1200px;
+        }
+
+        /* Animated SVG Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.065'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 95;
+            animation: grainShift 0.4s steps(2) infinite;
+        }
+
+        @keyframes grainShift {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-2%, 2%); }
+            50% { transform: translate(2%, -2%); }
+            75% { transform: translate(-1%, -1%); }
+            100% { transform: translate(1%, 2%); }
+        }
+
+        /* Projector Vignette */
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, transparent 55%, rgba(0, 0, 0, 0.78) 100%);
+            pointer-events: none;
+            z-index: 90;
+        }
+
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 85;
+        }
+
+        .stage {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out;
+        }
+
+        .cinema-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-brass);
+            border-radius: 16px;
+            padding: 30px 22px 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 0.95),
+                0 0 45px rgba(224, 145, 50, 0.14),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            overflow: hidden;
+        }
+
+        /* Film Strip Sprocket Holes Top & Bottom */
+        .film-strip-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent 0px,
+                transparent 10px,
+                rgba(224, 145, 50, 0.22) 10px,
+                rgba(224, 145, 50, 0.22) 18px,
+                transparent 18px,
+                transparent 28px
+            );
+            opacity: 0.65;
+        }
+        .film-top { top: 8px; }
+        .film-bottom { bottom: 8px; }
+
+        /* Top Metadata Header */
+        .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-sepia);
+            border-bottom: 1px dashed var(--border-brass);
+            padding-bottom: 10px;
+            margin: 4px 0 18px;
+        }
+
+        .rec-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--amber-gold);
+            font-weight: 700;
+        }
+
+        .rec-dot::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--film-red);
+            box-shadow: 0 0 8px var(--film-red);
+            animation: blink 1.4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+
+        /* Page Views */
+        .page-view {
+            display: none;
+            animation: pageFade 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* PAGE 1: Portrait + Spinning Vinyl Record */
+        .portrait-stage {
+            position: relative;
+            width: 192px;
+            height: 192px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .vinyl-disc {
+            position: absolute;
+            width: 188px;
+            height: 188px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(
+                circle at center,
+                #111 0px,
+                #111 2px,
+                #1e1b18 3px,
+                #111 4px
+            );
+            border: 2px solid #2e261f;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.85);
+            z-index: 1;
+        }
+
+        .vinyl-disc::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 45deg,
+                transparent 0deg,
+                rgba(255, 255, 255, 0.09) 35deg,
+                transparent 70deg,
+                transparent 180deg,
+                rgba(255, 255, 255, 0.09) 215deg,
+                transparent 250deg
+            );
+        }
+
+        .portrait-stage.playing .vinyl-disc {
+            animation: spinVinyl 5s linear infinite;
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 154px;
+            height: 154px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--amber-gold), #5c330a, var(--amber-gold));
+            box-shadow: 0 0 28px rgba(224, 145, 50, 0.35);
+            z-index: 3;
+            transition: transform 0.35s ease;
+        }
+
+        .portrait-stage:hover .photo-frame {
+            transform: scale(1.04);
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #120d0a;
+            position: relative;
+            background: #1a1410;
+        }
+
+        .photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            filter: contrast(1.06) saturate(1.05);
+            transition: transform 0.5s ease;
+        }
+
+        .portrait-stage:hover .photo-inner img {
+            transform: scale(1.08);
+        }
+
+        .digital-badge {
+            position: absolute;
+            bottom: 4px;
+            right: 16px;
+            background: linear-gradient(135deg, var(--amber-gold), var(--amber-deep));
+            color: #0b0806;
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 0.95rem;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid #14100d;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.7);
+            z-index: 5;
+        }
+
+        /* Typography */
+        .edition-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--amber-gold);
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.95rem;
+            font-weight: 800;
+            line-height: 1.15;
+            background: linear-gradient(180deg, #fffaf2 20%, #e4be8b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .sub-handle {
+            font-size: 0.86rem;
+            color: var(--text-sepia);
+            letter-spacing: 0.12em;
+            margin-bottom: 14px;
+        }
+
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: var(--amber-gold);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .divider-ornament span {
+            height: 1px;
+            width: 55px;
+            background: linear-gradient(90deg, transparent, var(--amber-gold), transparent);
+        }
+
+        .tribute-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            color: #dfd3c3;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+
+        /* Equalizer Bar */
+        .eq-bars {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 4px;
+            height: 14px;
+            margin-bottom: 14px;
+            opacity: 0.35;
+            transition: opacity 0.3s ease;
+        }
+
+        .eq-bars.active {
+            opacity: 1;
+        }
+
+        .eq-bar {
+            width: 3px;
+            height: 4px;
+            background: var(--amber-gold);
+            border-radius: 2px;
+        }
+
+        .eq-bars.active .eq-bar {
+            animation: eqPulse 0.55s ease-in-out infinite alternate;
+        }
+
+        .eq-bars.active .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bars.active .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+        .eq-bars.active .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+        .eq-bars.active .eq-bar:nth-child(5) { animation-delay: 0.25s; }
+
+        @keyframes eqPulse {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        /* PAGE 2: Milestone Time-Capsule Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 16px 0 18px;
+        }
+
+        .stat-box {
+            background: rgba(12, 9, 7, 0.85);
+            border: 1px solid var(--border-brass);
+            border-radius: 8px;
+            padding: 16px 10px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--amber-gold);
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--amber-gold);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-sepia);
+        }
+
+        .timeline-strip {
+            background: rgba(224, 145, 50, 0.06);
+            border: 1px dashed var(--border-brass);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.78rem;
+            color: #e6d7c3;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        /* PAGE 3: Dispatch & Interactive Candle */
+        .dispatch-box {
+            padding: 18px 16px;
+            background: rgba(12, 9, 7, 0.85);
+            border: 1px solid var(--border-brass);
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .dispatch-header {
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--amber-gold);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(217, 146, 59, 0.28);
+            padding-bottom: 6px;
+        }
+
+        .dispatch-body {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.94rem;
+            line-height: 1.62;
+            color: #efe5d8;
+            margin-bottom: 10px;
+        }
+
+        .dispatch-sign {
+            font-size: 0.78rem;
+            color: var(--amber-gold);
+            text-align: right;
+            font-style: italic;
+        }
+
+        .candle-stage {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--border-brass);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .candle-stage:hover {
+            border-color: var(--amber-gold);
+        }
+
+        .candle-wrap {
+            position: relative;
+            width: 36px;
+            height: 56px;
+            margin: 6px auto 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .flame {
+            width: 13px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #fff7d6 0%, #ffb703 55%, #fb8500 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 18px #ffb703, 0 0 32px rgba(251, 133, 0, 0.6);
+            animation: flicker 0.18s infinite alternate;
+            transform-origin: bottom center;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: scale(0.2);
+            animation: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.06, 0.94) rotate(2deg); }
+        }
+
+        .wick {
+            width: 2px;
+            height: 5px;
+            background: #3a2e25;
+        }
+
+        .wax {
+            width: 16px;
+            height: 28px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #f4ece1,
+                #f4ece1 4px,
+                #e09132 4px,
+                #e09132 8px
+            );
+            border-radius: 3px 3px 2px 2px;
+            box-shadow: inset -3px 0 6px rgba(0,0,0,0.35);
+        }
+
+        .candle-prompt {
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-sepia);
+        }
+
+        /* PAGE 4: Interactive Wish Cards */
+        .wish-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 16px 0 18px;
+        }
+
+        .wish-card {
+            background: rgba(12, 9, 7, 0.88);
+            border: 1px solid var(--border-brass);
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .wish-card:hover {
+            border-color: var(--amber-gold);
+            background: rgba(224, 145, 50, 0.06);
+        }
+
+        .wish-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--amber-gold);
+        }
+
+        .wish-card-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #e6d8c5;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .wish-card.open .wish-card-text {
+            display: block;
+        }
+
+        /* Action Controls */
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .controls-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .btn {
+            padding: 13px 14px;
+            border-radius: 6px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--amber-gold), var(--amber-deep));
+            color: #0b0806;
+            box-shadow: 0 6px 20px rgba(224, 145, 50, 0.28);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(224, 145, 50, 0.42);
+            filter: brightness(1.06);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-cream);
+            border: 1px solid var(--border-brass);
+        }
+
+        .btn-outline:hover {
+            background: rgba(224, 145, 50, 0.1);
+            border-color: var(--amber-gold);
+        }
+
+        /* Page Dots Indicator */
+        .page-dots {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 16px;
+        }
+
+        .dot {
+            width: 18px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(217, 146, 59, 0.22);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--amber-gold);
+            width: 30px;
+        }
+
+        .footer-note {
+            margin-top: 14px;
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7c6754;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+    <canvas id="fx-canvas"></canvas>
+
+    <main class="stage" id="tilt-stage">
+        <section class="cinema-card">
+            <div class="film-strip-bar film-top"></div>
+            <div class="film-strip-bar film-bottom"></div>
+
+            <div class="meta-bar">
+                <span class="rec-dot" id="reel-indicator">REEL 01 / 04</span>
+                <span>03 • DEC • 2002 — 2026</span>
+            </div>
+
+            <!-- PAGE 1: COVER & VINYL TRIBUTE -->
+            <div class="page-view active" id="page-1">
+                <div class="portrait-stage" id="portrait-trigger" onclick="startCelebration()" title="Tap to spin & celebrate">
+                    <div class="vinyl-disc"></div>
+                    <div class="photo-frame">
+                        <div class="photo-inner">
+                            <img src="abdullah.png" alt="Muhammad Abdullah">
+                        </div>
+                    </div>
+                    <div class="digital-badge">24</div>
+                </div>
+
+                <div class="edition-label">Special Birthday Edition</div>
+                <h1>Muhammad Abdullah</h1>
+                <div class="sub-handle">@mr__abdull</div>
+
+                <div class="divider-ornament">
+                    <span></span>✦<span></span>
+                </div>
+
+                <p class="tribute-text">
+                    “Twenty-four years in the making. Here’s to bold ventures, timeless brotherhood, and turning every ambition into a milestone worth remembering.”
+                </p>
+
+                <div class="eq-bars" id="visualizer">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-gold" onclick="startCelebration()">
+                        ▶ Spin Vinyl & Celebrate
+                    </button>
+                    <button class="btn btn-outline" onclick="switchPage(2)">
+                        Next: Milestone Stats →
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: TIME CAPSULE & MILESTONE STATS -->
+            <div class="page-view" id="page-2">
+                <div class="edition-label">Time Capsule • Reel 02</div>
+                <h1 style="font-size: 1.75rem;">24 Years of Impact</h1>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-num">24</div>
+                        <div class="stat-label">Years Strong</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">288</div>
+                        <div class="stat-label">Months Lived</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">8,766</div>
+                        <div class="stat-label">Days of Hustle</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">2026</div>
+                        <div class="stat-label">Prime Chapter</div>
+                    </div>
+                </div>
+
+                <div class="timeline-strip">
+                    <strong>DEC 03, 2002 → DEC 03, 2026</strong><br>
+                    Twenty-four chapters written with grit, loyalty, and ambition—and the best ones are still ahead.
+                </div>
+
+                <div class="controls-row">
+                    <button class="btn btn-outline" onclick="switchPage(1)">
+                        ← Cover
+                    </button>
+                    <button class="btn btn-gold" onclick="switchPage(3)">
+                        Dispatch →
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: PERSONAL DISPATCH & CANDLE -->
+            <div class="page-view" id="page-3">
+                <div class="edition-label">Personal Note • Reel 03</div>
+                <h1 style="font-size: 1.75rem; margin-bottom: 14px;">A Toast to Year 24</h1>
+
+                <div class="dispatch-box">
+                    <div class="dispatch-header">
+                        <span>Dispatch // Dec 3, 2026</span>
+                        <span>Edition 24</span>
+                    </div>
+                    <p class="dispatch-body">
+                        Happy 24th Birthday, Abdullah! May this new chapter bring unstoppable momentum to your business, unshakable peace of mind, and legendary memories along the way. Keep leading from the front, Muhammad Abdullah.
+                    </p>
+                    <div class="dispatch-sign">— Abdul Moiz Meer</div>
+                </div>
+
+                <div class="candle-stage" onclick="toggleCandle()" title="Tap to blow out or relight">
+                    <div class="candle-wrap">
+                        <div class="flame" id="candle-flame"></div>
+                        <div class="wick"></div>
+                        <div class="wax"></div>
+                    </div>
+                    <div class="candle-prompt" id="candle-status">
+                        Tap Candle to Make a Wish & Blow Out
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <button class="btn btn-outline" onclick="switchPage(2)">
+                        ← Stats
+                    </button>
+                    <button class="btn btn-gold" onclick="switchPage(4)">
+                        Blessings →
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 4: COLLECTIBLE WISH CARDS & FINALE -->
+            <div class="page-view" id="page-4">
+                <div class="edition-label">Year 24 Vault • Reel 04</div>
+                <h1 style="font-size: 1.75rem;">Three Wishes For You</h1>
+
+                <div class="wish-cards">
+                    <div class="wish-card open" onclick="toggleWishCard(this)">
+                        <div class="wish-card-head">
+                            <span>01 // Vision & Growth</span>
+                            <span>✦</span>
+                        </div>
+                        <p class="wish-card-text">
+                            May every venture you launch this year multiply beyond expectations and open doors you haven't even knocked on yet.
+                        </p>
+                    </div>
+
+                    <div class="wish-card" onclick="toggleWishCard(this)">
+                        <div class="wish-card-head">
+                            <span>02 // Health & Peace</span>
+                            <span>✦</span>
+                        </div>
+                        <p class="wish-card-text">
+                            Wishing you clarity of mind, strong health, and calm confidence through every challenge that comes your way.
+                        </p>
+                    </div>
+
+                    <div class="wish-card" onclick="toggleWishCard(this)">
+                        <div class="wish-card-head">
+                            <span>03 // Brotherhood</span>
+                            <span>✦</span>
+                        </div>
+                        <p class="wish-card-text">
+                            Here’s to real loyalty, unforgettable nights, and celebrating many more milestones together, Muhammad Abdullah.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <button class="btn btn-outline" onclick="switchPage(3)">
+                        ← Note
+                    </button>
+                    <button class="btn btn-gold" onclick="startCelebration()">
+                        🎉 Celebrate
+                    </button>
+                </div>
+            </div>
+
+            <div class="page-dots">
+                <div class="dot active" id="dot-1" onclick="switchPage(1)"></div>
+                <div class="dot" id="dot-2" onclick="switchPage(2)"></div>
+                <div class="dot" id="dot-3" onclick="switchPage(3)"></div>
+                <div class="dot" id="dot-4" onclick="switchPage(4)"></div>
+            </div>
+
+            <div class="footer-note">
+                FROM ABDUL MOIZ MEER • CELEBRATING 24 YEARS
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 4;
+
+        // --- Multi-Page Navigation ---
+        function switchPage(pageNumber) {
+            if (pageNumber < 1 || pageNumber > totalPages) return;
+            currentPage = pageNumber;
+
+            for (let i = 1; i <= totalPages; i++) {
+                document.getElementById(`page-${i}`).classList.toggle('active', i === pageNumber);
+                document.getElementById(`dot-${i}`).classList.toggle('active', i === pageNumber);
+            }
+
+            document.getElementById('reel-indicator').textContent = `REEL 0${pageNumber} / 0${totalPages}`;
+            launchEmbers(60);
+        }
+
+        // --- Touch Swipe Support for Mobile ---
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 55) {
+                if (diff > 0 && currentPage < totalPages) switchPage(currentPage + 1);
+                if (diff < 0 && currentPage > 1) switchPage(currentPage - 1);
+            }
+        }, { passive: true });
+
+        // --- Interactive Wish Cards on Page 4 ---
+        function toggleWishCard(card) {
+            card.classList.toggle('open');
+            launchEmbers(35);
+        }
+
+        // --- Interactive Birthday Candle on Page 3 ---
+        let candleLit = true;
+        function toggleCandle() {
+            const flame = document.getElementById('candle-flame');
+            const status = document.getElementById('candle-status');
+            candleLit = !candleLit;
+
+            if (!candleLit) {
+                flame.classList.add('out');
+                status.textContent = '✨ Wish Sent! Tap to Relight';
+                launchEmbers(140);
+                playRetroCelebrationGroove();
+            } else {
+                flame.classList.remove('out');
+                status.textContent = 'Tap Candle to Make a Wish & Blow Out';
+            }
+        }
+
+        // --- Upbeat Retro Lo-Fi Celebration Synth ---
+        let audioCtx = null;
+        let isPlaying = false;
+
+        function playRetroCelebrationGroove() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (isPlaying) return;
+
+            isPlaying = true;
+            const stage = document.getElementById('portrait-trigger');
+            const eq = document.getElementById('visualizer');
+            if (stage) stage.classList.add('playing');
+            if (eq) eq.classList.add('active');
+
+            const tempo = 0.24;
+            let now = audioCtx.currentTime + 0.05;
+
+            function triggerNote(freq, startTime, duration, type = 'triangle', vol = 0.12, cutoff = 1400) {
+                if (!freq) return;
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(cutoff, startTime);
+
+                gain.gain.setValueAtTime(0.001, startTime);
+                gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            const groove = [
+                { m: 523.25, b: 174.61, c: [349.23, 440.00, 523.25], t: 1 },
+                { m: 587.33, b: 220.00, c: [],                       t: 1 },
+                { m: 659.25, b: 261.63, c: [349.23, 440.00, 523.25], t: 1 },
+                { m: 698.46, b: 293.66, c: [],                       t: 1 },
+
+                { m: 261.63, b: 174.61, c: [349.23, 440.00, 523.25], t: 0.75 },
+                { m: 261.63, b: 0,      c: [],                       t: 0.25 },
+                { m: 293.66, b: 220.00, c: [349.23, 440.00],         t: 1 },
+                { m: 261.63, b: 261.63, c: [349.23, 440.00, 523.25], t: 1 },
+                { m: 349.23, b: 174.61, c: [349.23, 440.00, 523.25], t: 1 },
+                { m: 329.63, b: 130.81, c: [261.63, 329.63, 392.00], t: 2 },
+
+                { m: 261.63, b: 130.81, c: [261.63, 329.63, 466.16], t: 0.75 },
+                { m: 261.63, b: 0,      c: [],                       t: 0.25 },
+                { m: 293.66, b: 164.81, c: [329.63, 392.00],         t: 1 },
+                { m: 261.63, b: 196.00, c: [261.63, 329.63, 466.16], t: 1 },
+                { m: 392.00, b: 130.81, c: [261.63, 329.63, 466.16], t: 1 },
+                { m: 349.23, b: 174.61, c: [349.23, 440.00, 523.25], t: 2 },
+
+                { m: 261.63, b: 174.61, c: [349.23, 440.00, 523.25], t: 0.75 },
+                { m: 261.63, b: 0,      c: [],                       t: 0.25 },
+                { m: 523.25, b: 220.00, c: [349.23, 440.00, 523.25], t: 1 },
+                { m: 440.00, b: 261.63, c: [349.23, 440.00],         t: 1 },
+                { m: 349.23, b: 116.54, c: [233.08, 293.66, 349.23], t: 1 },
+                { m: 329.63, b: 146.83, c: [],                       t: 1 },
+                { m: 293.66, b: 174.61, c: [233.08, 293.66, 349.23], t: 2 },
+
+                { m: 466.16, b: 116.54, c: [233.08, 293.66, 349.23], t: 0.75 },
+                { m: 466.16, b: 0,      c: [],                       t: 0.25 },
+                { m: 440.00, b: 174.61, c: [349.23, 440.00, 523.25], t: 1 },
+                { m: 349.23, b: 130.81, c: [261.63, 329.63, 392.00], t: 1 },
+                { m: 392.00, b: 196.00, c: [261.63, 329.63, 466.16], t: 1 },
+                { m: 349.23, b: 174.61, c: [349.23, 440.00, 523.25, 698.46], t: 3 }
+            ];
+
+            groove.forEach((step) => {
+                const dur = step.t * tempo;
+                triggerNote(step.m, now, dur * 0.92, 'sawtooth', 0.08, 1350);
+                triggerNote(step.m, now, dur * 0.92, 'triangle', 0.11, 1800);
+
+                if (step.b > 0) {
+                    triggerNote(step.b, now, dur * 0.9, 'sine', 0.16, 600);
+                }
+
+                if (step.c && step.c.length > 0) {
+                    step.c.forEach(chordFreq => {
+                        triggerNote(chordFreq, now, dur * 1.1, 'triangle', 0.045, 950);
+                    });
+                }
+
+                now += dur;
+            });
+
+            const totalMs = (now - audioCtx.currentTime) * 1000;
+            setTimeout(() => {
+                isPlaying = false;
+                if (stage) stage.classList.remove('playing');
+                if (eq) eq.classList.remove('active');
+            }, totalMs);
+        }
+
+        // --- Golden Ember & Vintage Confetti Engine ---
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let embers = [];
+        const palette = ['#e09132', '#f6c370', '#b93829', '#f4ece1', '#9a5411'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Ember {
+            constructor(x, y, burst = true) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * (burst ? 6 : 3) + 2;
+                this.vx = (Math.random() - 0.5) * (burst ? 16 : 2);
+                this.vy = burst ? (Math.random() - 0.85) * 18 : -(Math.random() * 1.2 + 0.4);
+                this.gravity = burst ? 0.32 : -0.01;
+                this.drag = 0.985;
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.alpha = 1;
+                this.decay = burst ? Math.random() * 0.014 + 0.007 : 0.004;
+                this.angle = Math.random() * 360;
+                this.spin = (Math.random() - 0.5) * 8;
+                this.burst = burst;
+            }
+
+            update() {
+                this.vx *= this.drag;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                this.angle += this.spin;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.angle * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                if (this.burst) {
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.65);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function launchEmbers(count = 130) {
+            const cx = canvas.width / 2;
+            const cy = canvas.height * 0.38;
+            for (let i = 0; i < count; i++) {
+                embers.push(new Ember(cx, cy, true));
+            }
+        }
+
+        setInterval(() => {
+            if (embers.length < 180) {
+                embers.push(new Ember(Math.random() * canvas.width, canvas.height + 10, false));
+            }
+        }, 350);
+
+        function renderLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = embers.length - 1; i >= 0; i--) {
+                embers[i].update();
+                embers[i].draw();
+                if (embers[i].alpha <= 0 || embers[i].y > canvas.height + 30) {
+                    embers.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(renderLoop);
+        }
+        renderLoop();
+
+        function startCelebration() {
+            launchEmbers(150);
+            playRetroCelebrationGroove();
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => launchEmbers(90), 350);
+        });
+
+        const tiltStage = document.getElementById('tilt-stage');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return;
+            const rotateY = (window.innerWidth / 2 - e.clientX) / 45;
+            const rotateX = (window.innerHeight / 2 - e.clientY) / 45;
+            tiltStage.style.transform = `rotateY(${rotateY}deg) rotateX(${-rotateX}deg)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            tiltStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+    </script>
+</body>
+</html>
